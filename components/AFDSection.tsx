@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { GLOSSARY } from "@/lib/glossary";
 import { reflowText } from "@/lib/afd";
+import TermHighlight from "./TermHighlight";
 
 interface AFDSectionProps {
   title: string;
@@ -27,17 +28,7 @@ function highlightTerms(text: string): React.ReactNode[] {
     const def = GLOSSARY[term] || GLOSSARY[termLower] || Object.entries(GLOSSARY).find(([k]) => k.toLowerCase() === termLower)?.[1];
     if (def) {
       parts.push(
-        <span
-          key={match.index}
-          className="group/term relative cursor-help border-b border-dotted border-[var(--accent-sienna)] text-[var(--accent-gold)] transition-colors hover:text-[var(--accent-cream)]"
-        >
-          {term}
-          <span className="pointer-events-none absolute bottom-full left-1/2 z-50 mb-2 min-w-[200px] max-w-[300px] -translate-x-1/2 rounded border border-[var(--border-brass)] bg-[var(--bg-tertiary)] px-3 py-2.5 text-[0.75rem] font-normal leading-relaxed text-[var(--text-primary)] opacity-0 shadow-[0_4px_24px_rgba(0,0,0,0.5),0_0_12px_rgba(196,149,106,0.08)] transition-opacity group-hover/term:opacity-100">
-            <span className="mb-1 block font-[family-name:var(--font-serif)] text-[0.8rem] italic text-[var(--accent-gold)]">{term}</span>
-            {def}
-            <span className="absolute left-1/2 top-full -translate-x-1/2 border-[6px] border-transparent border-t-[var(--border-brass)]" />
-          </span>
-        </span>
+        <TermHighlight key={match.index} term={term} definition={def} />
       );
     } else {
       parts.push(term);

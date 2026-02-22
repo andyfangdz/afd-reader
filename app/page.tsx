@@ -67,8 +67,8 @@ function AFDReader() {
       />
       <StatusBar status={status} issuedTime={issuedTime} station={station} forecaster={forecaster} />
 
-      <main className={`grid flex-1 ${glossaryVisible ? "grid-cols-[1fr_280px] max-md:grid-cols-1" : "grid-cols-1"}`}>
-        <div className="max-h-[calc(100vh-90px)] overflow-y-auto px-8 py-6 max-sm:px-4 max-sm:py-4">
+      <main className={`grid flex-1 ${glossaryVisible ? "md:grid-cols-[1fr_280px]" : ""}`}>
+        <div className="max-h-[calc(100vh-90px)] overflow-y-auto px-8 py-6 max-md:max-h-none max-sm:px-4 max-sm:py-4">
           {status === "loading" && (
             <div className="flex flex-col items-center justify-center gap-4 py-20">
               <div className="h-8 w-8 animate-[spin_1.2s_linear_infinite] rounded-full border-2 border-[var(--border)] border-t-[var(--accent-gold)]" />
@@ -93,7 +93,7 @@ function AFDReader() {
           )}
         </div>
 
-        <GlossaryPanel visible={glossaryVisible} />
+        <GlossaryPanel visible={glossaryVisible} onClose={() => setGlossaryVisible(false)} />
       </main>
     </div>
   );

@@ -59,6 +59,53 @@ export function parseAFDSections(text: string): AFDSection[] {
   return sections;
 }
 
+/**
+ * Reflow hard-wrapped NWS text into natural paragraphs.
+ * NWS AFDs wrap at ~68 chars. We join continuation lines but preserve
+ * intentional paragraph breaks (blank lines) and list-like structures.
+ */
+export function reflowText(text: string): string {
+  const lines = text.split("\n");
+  const paragraphs: string[] = [];
+  let current = "";
+
+  for (const line of lines) {
+    const trimmed = line.trimEnd();
+
+    // Blank line = paragraph break
+    if (trimmed === "") {
+      if (current) {
+        paragraphs.push(current);
+        current = "";
+      }
+      paragraphs.push("");
+      continue;
+    }
+
+    // Lines starting with special markers get their own paragraph
+    // (numbered items, .KEY MESSAGE, &&, bullet-like)
+    if (/^(\d+\)|\.KEY |&&|\.\.\.|\*|-)/.test(trimmed)) {
+      if (current) {
+        paragraphs.push(current);
+        current = "";
+      }
+      current = trimmed;
+      continue;
+    }
+
+    // Otherwise join to current paragraph
+    if (current) {
+      current += " " + trimmed;
+    } else {
+      current = trimmed;
+    }
+  }
+
+  if (current) paragraphs.push(current);
+
+  return paragraphs.join("\n");
+}
+
 export function extractForecaster(text: string): string | null {
   const match =
     text.match(/\n\.\.\.\s*(\w[\w\s\/]*?)\s*$/m) ||

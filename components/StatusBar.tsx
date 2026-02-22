@@ -34,7 +34,7 @@ export default function StatusBar({ status, issuedTime, station, forecaster }: S
     status === "error" ? "ERROR" : status === "loading" ? "FETCHING" : status === "stale" ? "AGED" : "CURRENT";
 
   return (
-    <div className="flex items-center gap-0 overflow-x-auto border-b border-[var(--border)] bg-[var(--bg-primary)]">
+    <div className="flex items-center gap-0 overflow-x-auto border-b border-[var(--border)] bg-[var(--bg-primary)] max-sm:gap-0">
       {/* Status gauge */}
       <div className="flex items-center gap-2.5 border-r border-[var(--border)] px-5 py-2">
         <div className={`h-2 w-2 rounded-full ${dotColor}`} />

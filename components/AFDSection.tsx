@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { GLOSSARY } from "@/lib/glossary";
+import { reflowText } from "@/lib/afd";
 
 interface AFDSectionProps {
   title: string;
@@ -52,11 +53,11 @@ function highlightTerms(text: string): React.ReactNode[] {
 
 export default function AFDSection({ title, body, index }: AFDSectionProps) {
   const [collapsed, setCollapsed] = useState(false);
-  const highlighted = useMemo(() => highlightTerms(body), [body]);
+  const highlighted = useMemo(() => highlightTerms(reflowText(body)), [body]);
 
   return (
     <div
-      className="mb-4 overflow-hidden rounded border-l-2 border-[var(--border)] border-l-[var(--accent-sienna)] bg-[var(--bg-secondary)] shadow-[0_2px_8px_rgba(0,0,0,0.2)] transition-all hover:border-l-[var(--accent-gold)] hover:shadow-[0_2px_16px_rgba(0,0,0,0.3),0_0_8px_rgba(196,149,106,0.05)]"
+      className="mb-5 overflow-hidden rounded border-l-2 border-[var(--border)] border-l-[var(--accent-sienna)] bg-[var(--bg-secondary)] shadow-[0_2px_8px_rgba(0,0,0,0.2)] transition-all hover:border-l-[var(--accent-gold)] hover:shadow-[0_2px_16px_rgba(0,0,0,0.3),0_0_8px_rgba(196,149,106,0.05)]"
       style={{ animation: `unfurl 0.4s ease forwards`, animationDelay: `${index * 0.06}s`, opacity: 0 }}
     >
       <button
@@ -73,7 +74,7 @@ export default function AFDSection({ title, body, index }: AFDSectionProps) {
         </span>
       </button>
       {!collapsed && (
-        <div className="whitespace-pre-wrap break-words bg-[var(--bg-primary)] px-5 py-4 text-[0.82rem] leading-[1.75] text-[var(--text-primary)]">
+        <div className="whitespace-pre-wrap break-words bg-[var(--bg-primary)] px-6 py-5 text-[0.82rem] leading-[1.85] text-[var(--text-primary)] max-sm:px-4 max-sm:py-4">
           {highlighted}
         </div>
       )}

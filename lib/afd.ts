@@ -107,8 +107,13 @@ export function reflowText(text: string): string {
 }
 
 export function extractForecaster(text: string): string | null {
-  const match =
-    text.match(/\n\.\.\.\s*(\w[\w\s\/]*?)\s*$/m) ||
-    text.match(/\$\$\s*\n\s*(\w+)/);
-  return match ? match[1].trim() : null;
+  // Forecasters appear after $$ as "SECTION...INITIALS" lines
+  const afterDollars = text.split(/\$\$/).pop() || "";
+  const matches = afterDollars.matchAll(/^(\w[\w\s\/]*?)\.{3}(\w[\w\/]+)\s*$/gm);
+  const forecasters: Record<string, string> = {};
+  for (const m of matches) {
+    forecasters[m[1].trim()] = m[2].trim();
+  }
+  // Return the DISCUSSION forecaster, or first one found
+  return forecasters["DISCUSSION"] || Object.values(forecasters)[0] || null;
 }

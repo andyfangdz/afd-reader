@@ -12,7 +12,7 @@ interface AFDSectionProps {
 
 function highlightTerms(text: string): React.ReactNode[] {
   const terms = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);
-  const pattern = new RegExp(`\\b(${terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`, "g");
+  const pattern = new RegExp(`\\b(${terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})\\b`, "gi");
 
   const parts: React.ReactNode[] = [];
   let lastIndex = 0;
@@ -23,7 +23,8 @@ function highlightTerms(text: string): React.ReactNode[] {
       parts.push(text.slice(lastIndex, match.index));
     }
     const term = match[0];
-    const def = GLOSSARY[term] || GLOSSARY[term.toUpperCase()];
+    const termLower = term.toLowerCase();
+    const def = GLOSSARY[term] || GLOSSARY[termLower] || Object.entries(GLOSSARY).find(([k]) => k.toLowerCase() === termLower)?.[1];
     if (def) {
       parts.push(
         <span
